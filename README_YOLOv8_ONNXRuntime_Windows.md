@@ -157,3 +157,17 @@ C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.x\bin
 ---
 
 ✅ 若此 README 能在第二台電腦成功執行，代表你的 **YOLOv8 ONNXRuntime C++ Windows GPU 部署流程是可重現且可交付的**。
+
+
+
+
+
+
+個人筆記:
+1. 由於目前(20260130)的專案是在家裡電腦運行，因此 CUDA 相關 dll 可能不兼融公司電腦 GPU。至公司時，先測試純 C++ & ONNX 是否可運行，再去實驗 C# & C++ 專案。
+2. 記得將 C++ 編譯好的.dll 放至 csharp 專案。
+3. csharp 專案只要運行 dotnet build & dotnet run 即可。
+4. C++ 專案則是運行 
+  ``cmake .. -A x64 -DONNXRUNTIME_DIR="C:\Users\LeoTsai\Desktop\yolo_onnx\yolov8_onnxruntime\onnxruntime-win-x64-gpu-1.23.2" -DOpenCV_DIR="C:\Users\LeoTsai\Desktop\yolo_onnx\yolov8_onnxruntime\opencv\build\x64\vc16\lib" -> **注意lib路徑要正確**``
+  ``cmake --build . --config Release ``
+  - 生成 .dll 後要複製到 csharp 專案才能順利執行。
