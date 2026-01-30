@@ -8,10 +8,12 @@ find_package(OpenCV REQUIRED)
 
 include_directories("include/")
 
-add_executable(yolov8_ort
+add_library(yolov8_ort SHARED 
                src/utils.cpp
                src/yolov8Predictor.cpp
-               src/main.cpp)
+               src/yolo_interface.cpp) # 新增介面檔
+# 確保輸出 DLL 檔案
+set_target_properties(yolov8_ort PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

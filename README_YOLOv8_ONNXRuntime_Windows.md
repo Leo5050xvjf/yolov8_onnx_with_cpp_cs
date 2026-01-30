@@ -40,9 +40,7 @@ cd C:\Deploy\yolov8_onnxruntime
 mkdir build
 cd build
 
-cmake .. -A x64 `
-  -DONNXRUNTIME_DIR="C:/Deploy/onnxruntime-win-x64-gpu-1.23.2" `
-  -DOpenCV_DIR="C:/Deploy/opencv/build/x64/vc16/lib"
+cmake .. -A x64 -DONNXRUNTIME_DIR="C:\Users\LeoTsai\Desktop\yolo_onnx\yolov8_onnxruntime\onnxruntime-win-x64-gpu-1.23.2" -DOpenCV_DIR="C:\Users\LeoTsai\Desktop\yolo_onnx\yolov8_onnxruntime\opencv\build\x64\vc16\lib"
 
 cmake --build . --config Release
 ```
